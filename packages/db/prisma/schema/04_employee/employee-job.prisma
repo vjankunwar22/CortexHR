@@ -1,0 +1,18 @@
+/// One row per change of job terms. Reference columns are plain ids (a snapshot), not foreign keys,
+/// so renaming or removing an org entity never rewrites history.
+model EmployeeJob {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  tenantId      String   @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  employeeId    String   @db.Uuid
+  employee      Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  effectiveFrom DateTime @db.Date
+  companyId     String?  @db.Uuid
+  departmentId  String?  @db.Uuid
+  designationId String?  @db.Uuid
+  gradeId       String?  @db.Uuid
+  locationId    String?  @db.Uuid
+  managerId     String?  @db.Uuid
+  createdAt     DateTime @default(now())
+
+  @@unique([employeeId, effectiveFrom])
+}

@@ -1,0 +1,39 @@
+enum EmployeeStatus {
+  ACTIVE
+  ON_LEAVE
+  TERMINATED
+}
+
+/// Holds the *current* job values; `EmployeeJob` is the effective-dated history they are derived from.
+model Employee {
+  id            String         @id @default(uuid(7)) @db.Uuid
+  tenantId      String         @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  userId        String?        @unique @db.Uuid
+  user          User?          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  employeeNo    String
+  firstName     String
+  lastName      String
+  workEmail     String?
+  phone         String?
+  dateOfBirth   DateTime?      @db.Date
+  joinDate      DateTime       @db.Date
+  status        EmployeeStatus @default(ACTIVE)
+  companyId     String?        @db.Uuid
+  company       Company?       @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  departmentId  String?        @db.Uuid
+  department    Department?    @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  designationId String?        @db.Uuid
+  designation   Designation?   @relation(fields: [designationId], references: [id], onDelete: Restrict)
+  gradeId       String?        @db.Uuid
+  grade         Grade?         @relation(fields: [gradeId], references: [id], onDelete: Restrict)
+  locationId    String?        @db.Uuid
+  location      Location?      @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  managerId     String?        @db.Uuid
+  manager       Employee?      @relation("ReportingLine", fields: [managerId], references: [id], onDelete: Restrict)
+  reports       Employee[]     @relation("ReportingLine")
+  jobs          EmployeeJob[]
+  createdAt     DateTime       @default(now())
+
+  @@unique([tenantId, employeeNo])
+  @@index([tenantId, managerId])
+}
