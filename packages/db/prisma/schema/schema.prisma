@@ -1,0 +1,11 @@
+// Entry point for the multi-file schema: editors and the Prisma CLI anchor on this file.
+// Models live in the numbered domain folders; shared enums in _core/.
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider      = "prisma-client"
+  output        = "../../src/generated/prisma"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x", "linux-musl-arm64-openssl-3.0.x"]
+}
