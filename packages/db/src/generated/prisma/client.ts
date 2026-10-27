@@ -30,8 +30,8 @@ export * from "./enums";
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Tenants
+ * const tenants = await prisma.tenant.findMany()
  * ```
  *
  * Read more in our [docs](https://pris.ly/d/client).
@@ -43,3 +43,15 @@ export type PrismaClient<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>;
 export { Prisma };
+
+/**
+ * Model Tenant
+ * Tenant-owned tables carry `tenantId` (defaulted from the session GUC set by `forTenant`)
+ * and an RLS policy added in the migration. Copy the pattern for every new tenant table.
+ */
+export type Tenant = Prisma.TenantModel;
+/**
+ * Model User
+ *
+ */
+export type User = Prisma.UserModel;

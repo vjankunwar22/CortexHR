@@ -16,3 +16,14 @@ import * as Prisma from "./internal/prismaNamespaceBrowser";
 export { Prisma };
 export * as $Enums from "./enums";
 export * from "./enums";
+/**
+ * Model Tenant
+ * Tenant-owned tables carry `tenantId` (defaulted from the session GUC set by `forTenant`)
+ * and an RLS policy added in the migration. Copy the pattern for every new tenant table.
+ */
+export type Tenant = Prisma.TenantModel;
+/**
+ * Model User
+ *
+ */
+export type User = Prisma.UserModel;

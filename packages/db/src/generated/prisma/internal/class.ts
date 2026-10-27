@@ -19,7 +19,7 @@ const config: runtime.GetPrismaClientConfig = {
   engineVersion: "75cbdc1eb7150937890ad5465d861175c6624711",
   activeProvider: "postgresql",
   inlineSchema:
-    'datasource db {\n  provider = "postgresql"\n}\n\ngenerator client {\n  provider      = "prisma-client"\n  output        = "../../src/generated/prisma"\n  binaryTargets = ["native", "linux-musl-openssl-3.0.x", "linux-musl-arm64-openssl-3.0.x"]\n}\n',
+    'datasource db {\n  provider = "postgresql"\n}\n\ngenerator client {\n  provider      = "prisma-client"\n  output        = "../../src/generated/prisma"\n  binaryTargets = ["native", "linux-musl-openssl-3.0.x", "linux-musl-arm64-openssl-3.0.x"]\n}\n\n/// Tenant-owned tables carry `tenantId` (defaulted from the session GUC set by `forTenant`)\n/// and an RLS policy added in the migration. Copy the pattern for every new tenant table.\nmodel Tenant {\n  id        String   @id @default(uuid(7)) @db.Uuid\n  name      String\n  slug      String   @unique\n  createdAt DateTime @default(now())\n  users     User[]\n}\n\nmodel User {\n  id           String   @id @default(uuid(7)) @db.Uuid\n  tenantId     String   @default(dbgenerated("(current_setting(\'app.tenant_id\'))::uuid")) @db.Uuid\n  tenant       Tenant   @relation(fields: [tenantId], references: [id])\n  email        String\n  passwordHash String\n  createdAt    DateTime @default(now())\n\n  @@unique([tenantId, email])\n}\n',
   runtimeDataModel: {
     models: {},
     enums: {},
@@ -31,10 +31,15 @@ const config: runtime.GetPrismaClientConfig = {
   },
 };
 
-config.runtimeDataModel = JSON.parse('{"models":{},"enums":{},"types":{}}');
+config.runtimeDataModel = JSON.parse(
+  '{"models":{"Tenant":{"fields":[{"name":"id","kind":"scalar","type":"String"},{"name":"name","kind":"scalar","type":"String"},{"name":"slug","kind":"scalar","type":"String"},{"name":"createdAt","kind":"scalar","type":"DateTime"},{"name":"users","kind":"object","type":"User","relationName":"TenantToUser"}],"dbName":null},"User":{"fields":[{"name":"id","kind":"scalar","type":"String"},{"name":"tenantId","kind":"scalar","type":"String"},{"name":"tenant","kind":"object","type":"Tenant","relationName":"TenantToUser"},{"name":"email","kind":"scalar","type":"String"},{"name":"passwordHash","kind":"scalar","type":"String"},{"name":"createdAt","kind":"scalar","type":"DateTime"}],"dbName":null}},"enums":{},"types":{}}',
+);
 config.parameterizationSchema = {
-  strings: JSON.parse("[]"),
-  graph: "AAAA",
+  strings: JSON.parse(
+    '["where","orderBy","cursor","tenant","users","_count","Tenant.findUnique","Tenant.findUniqueOrThrow","Tenant.findFirst","Tenant.findFirstOrThrow","Tenant.findMany","data","Tenant.createOne","Tenant.createMany","Tenant.createManyAndReturn","Tenant.updateOne","Tenant.updateMany","Tenant.updateManyAndReturn","create","update","Tenant.upsertOne","Tenant.deleteOne","Tenant.deleteMany","having","_min","_max","Tenant.groupBy","Tenant.aggregate","User.findUnique","User.findUniqueOrThrow","User.findFirst","User.findFirstOrThrow","User.findMany","User.createOne","User.createMany","User.createManyAndReturn","User.updateOne","User.updateMany","User.updateManyAndReturn","User.upsertOne","User.deleteOne","User.deleteMany","User.groupBy","User.aggregate","AND","OR","NOT","id","tenantId","email","passwordHash","createdAt","equals","in","notIn","lt","lte","gt","gte","not","contains","startsWith","endsWith","name","slug","every","some","none","tenantId_email","is","isNot","connectOrCreate","upsert","createMany","set","disconnect","delete","connect","updateMany","deleteMany"]',
+  ),
+  graph:
+    "aBIgCAQAAEQAICwAAEAAMC0AAAkAEC4AAEAAMC8BAAAAATNAAEMAIT8BAEIAIUABAAAAAQEAAAABACAJAwAASAAgLAAARwAwLQAAAwAQLgAARwAwLwEAQQAhMAEAQQAhMQEAQgAhMgEAQgAhM0AAQwAhAQMAAGIAIAoDAABIACAsAABHADAtAAADABAuAABHADAvAQAAAAEwAQBBACExAQBCACEyAQBCACEzQABDACFEAABGACADAAAAAwAgAQAABAAwAgAABQAgAQAAAAMAIAEAAAABACAIBAAARAAgLAAAQAAwLQAACQAQLgAAQAAwLwEAQQAhM0AAQwAhPwEAQgAhQAEAQgAhAQQAAGEAIAMAAAAJACABAAAKADACAAABACADAAAACQAgAQAACgAwAgAAAQAgAwAAAAkAIAEAAAoAMAIAAAEAIAUEAABgACAvAQAAAAEzQAAAAAE_AQAAAAFAAQAAAAEBCwAADgAgBC8BAAAAATNAAAAAAT8BAAAAAUABAAAAAQELAAAQADABCwAAEAAwBQQAAFMAIC8BAEwAITNAAE0AIT8BAEwAIUABAEwAIQIAAAABACALAAATACAELwEATAAhM0AATQAhPwEATAAhQAEATAAhAgAAAAkAIAsAABUAIAIAAAAJACALAAAVACADAAAAAQAgEgAADgAgEwAAEwAgAQAAAAEAIAEAAAAJACADBQAAUAAgGAAAUgAgGQAAUQAgBywAAD8AMC0AABwAEC4AAD8AMC8BADYAITNAADgAIT8BADcAIUABADcAIQMAAAAJACABAAAbADAXAAAcACADAAAACQAgAQAACgAwAgAAAQAgAQAAAAUAIAEAAAAFACADAAAAAwAgAQAABAAwAgAABQAgAwAAAAMAIAEAAAQAMAIAAAUAIAMAAAADACABAAAEADACAAAFACAGAwAATwAgLwEAAAABMAEAAAABMQEAAAABMgEAAAABM0AAAAABAQsAACQAIAUvAQAAAAEwAQAAAAExAQAAAAEyAQAAAAEzQAAAAAEBCwAAJgAwAQsAACYAMAYDAABOACAvAQBMACEwAQBMACExAQBMACEyAQBMACEzQABNACECAAAABQAgCwAAKQAgBS8BAEwAITABAEwAITEBAEwAITIBAEwAITNAAE0AIQIAAAADACALAAArACACAAAAAwAgCwAAKwAgAwAAAAUAIBIAACQAIBMAACkAIAEAAAAFACABAAAAAwAgAwUAAEkAIBgAAEsAIBkAAEoAIAgsAAA1ADAtAAAyABAuAAA1ADAvAQA2ACEwAQA2ACExAQA3ACEyAQA3ACEzQAA4ACEDAAAAAwAgAQAAMQAwFwAAMgAgAwAAAAMAIAEAAAQAMAIAAAUAIAgsAAA1ADAtAAAyABAuAAA1ADAvAQA2ACEwAQA2ACExAQA3ACEyAQA3ACEzQAA4ACELBQAAOgAgGAAAPQAgGQAAPQAgNAEAAAABNQEAAAAENgEAAAAENwEAAAABOAEAAAABOQEAAAABOgEAAAABOwEAPgAhDgUAADoAIBgAAD0AIBkAAD0AIDQBAAAAATUBAAAABDYBAAAABDcBAAAAATgBAAAAATkBAAAAAToBAAAAATsBADwAITwBAAAAAT0BAAAAAT4BAAAAAQsFAAA6ACAYAAA7ACAZAAA7ACA0QAAAAAE1QAAAAAQ2QAAAAAQ3QAAAAAE4QAAAAAE5QAAAAAE6QAAAAAE7QAA5ACELBQAAOgAgGAAAOwAgGQAAOwAgNEAAAAABNUAAAAAENkAAAAAEN0AAAAABOEAAAAABOUAAAAABOkAAAAABO0AAOQAhCDQCAAAAATUCAAAABDYCAAAABDcCAAAAATgCAAAAATkCAAAAAToCAAAAATsCADoAIQg0QAAAAAE1QAAAAAQ2QAAAAAQ3QAAAAAE4QAAAAAE5QAAAAAE6QAAAAAE7QAA7ACEOBQAAOgAgGAAAPQAgGQAAPQAgNAEAAAABNQEAAAAENgEAAAAENwEAAAABOAEAAAABOQEAAAABOgEAAAABOwEAPAAhPAEAAAABPQEAAAABPgEAAAABCzQBAAAAATUBAAAABDYBAAAABDcBAAAAATgBAAAAATkBAAAAAToBAAAAATsBAD0AITwBAAAAAT0BAAAAAT4BAAAAAQsFAAA6ACAYAAA9ACAZAAA9ACA0AQAAAAE1AQAAAAQ2AQAAAAQ3AQAAAAE4AQAAAAE5AQAAAAE6AQAAAAE7AQA-ACEHLAAAPwAwLQAAHAAQLgAAPwAwLwEANgAhM0AAOAAhPwEANwAhQAEANwAhCAQAAEQAICwAAEAAMC0AAAkAEC4AAEAAMC8BAEEAITNAAEMAIT8BAEIAIUABAEIAIQg0AQAAAAE1AQAAAAQ2AQAAAAQ3AQAAAAE4AQAAAAE5AQAAAAE6AQAAAAE7AQBFACELNAEAAAABNQEAAAAENgEAAAAENwEAAAABOAEAAAABOQEAAAABOgEAAAABOwEAPQAhPAEAAAABPQEAAAABPgEAAAABCDRAAAAAATVAAAAABDZAAAAABDdAAAAAAThAAAAAATlAAAAAATpAAAAAATtAADsAIQNBAAADACBCAAADACBDAAADACAINAEAAAABNQEAAAAENgEAAAAENwEAAAABOAEAAAABOQEAAAABOgEAAAABOwEARQAhAjABAAAAATEBAAAAAQkDAABIACAsAABHADAtAAADABAuAABHADAvAQBBACEwAQBBACExAQBCACEyAQBCACEzQABDACEKBAAARAAgLAAAQAAwLQAACQAQLgAAQAAwLwEAQQAhM0AAQwAhPwEAQgAhQAEAQgAhRQAACQAgRgAACQAgAAAAAUoBAAAAAQFKQAAAAAEFEgAAZAAgEwAAZwAgRwAAZQAgSAAAZgAgTQAAAQAgAxIAAGQAIEcAAGUAIE0AAAEAIAAAAAsSAABUADATAABZADBHAABVADBIAABWADBJAABXACBKAABYADBLAABYADBMAABYADBNAABYADBOAABaADBPAABbADAELwEAAAABMQEAAAABMgEAAAABM0AAAAABAgAAAAUAIBIAAF8AIAMAAAAFACASAABfACATAABeACABCwAAYwAwCgMAAEgAICwAAEcAMC0AAAMAEC4AAEcAMC8BAAAAATABAEEAITEBAEIAITIBAEIAITNAAEMAIUQAAEYAIAIAAAAFACALAABeACACAAAAXAAgCwAAXQAgCCwAAFsAMC0AAFwAEC4AAFsAMC8BAEEAITABAEEAITEBAEIAITIBAEIAITNAAEMAIQgsAABbADAtAABcABAuAABbADAvAQBBACEwAQBBACExAQBCACEyAQBCACEzQABDACEELwEATAAhMQEATAAhMgEATAAhM0AATQAhBC8BAEwAITEBAEwAITIBAEwAITNAAE0AIQQvAQAAAAExAQAAAAEyAQAAAAEzQAAAAAEEEgAAVAAwRwAAVQAwSQAAVwAgTQAAWAAwAAEEAABhACAELwEAAAABMQEAAAABMgEAAAABM0AAAAABBC8BAAAAATNAAAAAAT8BAAAAAUABAAAAAQIAAAABACASAABkACADAAAACQAgEgAAZAAgEwAAaAAgBgAAAAkAIAsAAGgAIC8BAEwAITNAAE0AIT8BAEwAIUABAEwAIQQvAQBMACEzQABNACE_AQBMACFAAQBMACECBAYCBQADAQMAAQEEBwAAAAADBQAIGAAJGQAKAAAAAwUACBgACRkACgEDAAEBAwABAwUADxgAEBkAEQAAAAMFAA8YABAZABEGAgEHCAEICwEJDAEKDQEMDwENEQQOEgUPFAEQFgQRFwYUGAEVGQEWGgQaHQcbHgscHwIdIAIeIQIfIgIgIwIhJQIiJwQjKAwkKgIlLAQmLQ0nLgIoLwIpMAQqMw4rNBI",
 };
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
@@ -73,8 +78,8 @@ export interface PrismaClientConstructor {
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
-   * // Fetch zero or more Users
-   * const users = await prisma.user.findMany()
+   * // Fetch zero or more Tenants
+   * const tenants = await prisma.tenant.findMany()
    * ```
    *
    * Read more in our [docs](https://pris.ly/d/client).
@@ -101,8 +106,8 @@ export interface PrismaClientConstructor {
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Tenants
+ * const tenants = await prisma.tenant.findMany()
  * ```
  *
  * Read more in our [docs](https://pris.ly/d/client).
@@ -221,6 +226,26 @@ export interface PrismaClient<
       }
     >
   >;
+
+  /**
+   * `prisma.tenant`: Exposes CRUD operations for the **Tenant** model.
+   * Example usage:
+   * ```ts
+   * // Fetch zero or more Tenants
+   * const tenants = await prisma.tenant.findMany()
+   * ```
+   */
+  get tenant(): Prisma.TenantDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.user`: Exposes CRUD operations for the **User** model.
+   * Example usage:
+   * ```ts
+   * // Fetch zero or more Users
+   * const users = await prisma.user.findMany()
+   * ```
+   */
+  get user(): Prisma.UserDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {
