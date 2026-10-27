@@ -46,6 +46,7 @@ export const authRouter = router({
             data: { name: input.tenantName, slug: input.slug },
           });
           await tx.$executeRaw`SELECT set_config('app.tenant_id', ${tenant.id}, true)`;
+          await tx.company.create({ data: { name: input.tenantName } });
           const user = await tx.user.create({
             data: { email: input.email, passwordHash: await hashPassword(input.password) },
           });

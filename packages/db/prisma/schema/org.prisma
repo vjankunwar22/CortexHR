@@ -1,0 +1,50 @@
+/// Legal entity inside a tenant. `timezone` drives tenant-local dates (see core toTenantDate).
+model Company {
+  id       String @id @default(uuid(7)) @db.Uuid
+  tenantId String @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  name     String
+  country  String @default("US")
+  currency String @default("USD")
+  timezone String @default("UTC")
+
+  @@unique([tenantId, name])
+}
+
+model Location {
+  id       String  @id @default(uuid(7)) @db.Uuid
+  tenantId String  @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  name     String
+  city     String?
+  country  String?
+
+  @@unique([tenantId, name])
+}
+
+model Department {
+  id       String       @id @default(uuid(7)) @db.Uuid
+  tenantId String       @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  name     String
+  parentId String?      @db.Uuid
+  parent   Department?  @relation("DepartmentTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children Department[] @relation("DepartmentTree")
+
+  @@unique([tenantId, name])
+}
+
+model Designation {
+  id       String @id @default(uuid(7)) @db.Uuid
+  tenantId String @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  name     String
+
+  @@unique([tenantId, name])
+}
+
+/// `level` orders grades (higher = more senior).
+model Grade {
+  id       String @id @default(uuid(7)) @db.Uuid
+  tenantId String @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  name     String
+  level    Int
+
+  @@unique([tenantId, name])
+}

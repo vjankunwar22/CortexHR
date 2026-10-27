@@ -1,12 +1,14 @@
 import { z } from "zod";
 import { auditRouter } from "../audit-router";
 import { authRouter } from "../auth/router";
+import { orgRouter } from "../org/router";
 import { rbacRouter } from "../rbac/router";
 import { createCallerFactory, publicProcedure, router } from "./procedures";
 
 export const appRouter = router({
   auth: authRouter,
   rbac: rbacRouter,
+  org: orgRouter,
   audit: auditRouter,
   system: router({
     ping: publicProcedure
