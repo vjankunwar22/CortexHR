@@ -1,3 +1,4 @@
+import { DEFAULT_ROLES } from "@repo/core";
 import { forTenant } from "@repo/db";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
@@ -47,6 +48,13 @@ export const authRouter = router({
           const user = await tx.user.create({
             data: { email: input.email, passwordHash: await hashPassword(input.password) },
           });
+          for (const [name, grants] of Object.entries(DEFAULT_ROLES)) {
+            const role = await tx.role.create({
+              data: { name, isSystem: true, permissions: { create: grants } },
+            });
+            if (name === "Super Admin")
+              await tx.userRole.create({ data: { userId: user.id, roleId: role.id } });
+          }
           return { tenantId: tenant.id, userId: user.id };
         })
         .catch((e: { code?: string }) => {

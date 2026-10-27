@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { authRouter } from "../auth/router";
+import { rbacRouter } from "../rbac/router";
 import { createCallerFactory, publicProcedure, router } from "./procedures";
 
 export const appRouter = router({
   auth: authRouter,
+  rbac: rbacRouter,
   system: router({
     ping: publicProcedure
       .input(z.object({ name: z.string().default("world") }).optional())

@@ -51,6 +51,9 @@ export const ModelName = {
   Tenant: "Tenant",
   User: "User",
   RefreshToken: "RefreshToken",
+  Role: "Role",
+  RolePermission: "RolePermission",
+  UserRole: "UserRole",
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -103,6 +106,36 @@ export const RefreshTokenScalarFieldEnum = {
 
 export type RefreshTokenScalarFieldEnum =
   (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum];
+
+export const RoleScalarFieldEnum = {
+  id: "id",
+  tenantId: "tenantId",
+  name: "name",
+  isSystem: "isSystem",
+} as const;
+
+export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum];
+
+export const RolePermissionScalarFieldEnum = {
+  id: "id",
+  tenantId: "tenantId",
+  roleId: "roleId",
+  permission: "permission",
+  scope: "scope",
+} as const;
+
+export type RolePermissionScalarFieldEnum =
+  (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum];
+
+export const UserRoleScalarFieldEnum = {
+  id: "id",
+  tenantId: "tenantId",
+  userId: "userId",
+  roleId: "roleId",
+} as const;
+
+export type UserRoleScalarFieldEnum =
+  (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum];
 
 export const SortOrder = {
   asc: "asc",

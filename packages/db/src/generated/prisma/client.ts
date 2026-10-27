@@ -60,3 +60,18 @@ export type User = Prisma.UserModel;
  * Opaque refresh tokens, stored hashed. Rotated on every use; reuse of a revoked token revokes the user's family.
  */
 export type RefreshToken = Prisma.RefreshTokenModel;
+/**
+ * Model Role
+ *
+ */
+export type Role = Prisma.RoleModel;
+/**
+ * Model RolePermission
+ *
+ */
+export type RolePermission = Prisma.RolePermissionModel;
+/**
+ * Model UserRole
+ *
+ */
+export type UserRole = Prisma.UserRoleModel;

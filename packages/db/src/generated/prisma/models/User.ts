@@ -230,6 +230,7 @@ export type UserWhereInput = {
   lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null;
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>;
   refreshTokens?: Prisma.RefreshTokenListRelationFilter;
+  roles?: Prisma.UserRoleListRelationFilter;
 };
 
 export type UserOrderByWithRelationInput = {
@@ -242,6 +243,7 @@ export type UserOrderByWithRelationInput = {
   lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder;
   tenant?: Prisma.TenantOrderByWithRelationInput;
   refreshTokens?: Prisma.RefreshTokenOrderByRelationAggregateInput;
+  roles?: Prisma.UserRoleOrderByRelationAggregateInput;
 };
 
 export type UserWhereUniqueInput = Prisma.AtLeast<
@@ -259,6 +261,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null;
     tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>;
     refreshTokens?: Prisma.RefreshTokenListRelationFilter;
+    roles?: Prisma.UserRoleListRelationFilter;
   },
   "id" | "tenantId_email"
 >;
@@ -300,6 +303,7 @@ export type UserCreateInput = {
   lockedUntil?: Date | string | null;
   tenant?: Prisma.TenantCreateNestedOneWithoutUsersInput;
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput;
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateInput = {
@@ -311,6 +315,7 @@ export type UserUncheckedCreateInput = {
   failedLogins?: number;
   lockedUntil?: Date | string | null;
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserUpdateInput = {
@@ -322,6 +327,7 @@ export type UserUpdateInput = {
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput;
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateInput = {
@@ -333,6 +339,7 @@ export type UserUncheckedUpdateInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateManyInput = {
@@ -530,6 +537,32 @@ export type UserUpdateOneRequiredWithoutRefreshTokensNestedInput = {
   >;
 };
 
+export type UserCreateNestedOneWithoutRolesInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutRolesInput,
+    Prisma.UserUncheckedCreateWithoutRolesInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRolesInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneRequiredWithoutRolesNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutRolesInput,
+    Prisma.UserUncheckedCreateWithoutRolesInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRolesInput;
+  upsert?: Prisma.UserUpsertWithoutRolesInput;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutRolesInput,
+      Prisma.UserUpdateWithoutRolesInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutRolesInput
+  >;
+};
+
 export type UserCreateWithoutTenantInput = {
   id?: string;
   email: string;
@@ -538,6 +571,7 @@ export type UserCreateWithoutTenantInput = {
   failedLogins?: number;
   lockedUntil?: Date | string | null;
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput;
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutTenantInput = {
@@ -548,6 +582,7 @@ export type UserUncheckedCreateWithoutTenantInput = {
   failedLogins?: number;
   lockedUntil?: Date | string | null;
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutTenantInput = {
@@ -612,6 +647,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   failedLogins?: number;
   lockedUntil?: Date | string | null;
   tenant?: Prisma.TenantCreateNestedOneWithoutUsersInput;
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -622,6 +658,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   createdAt?: Date | string;
   failedLogins?: number;
   lockedUntil?: Date | string | null;
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -660,6 +697,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -670,6 +708,76 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput;
+};
+
+export type UserCreateWithoutRolesInput = {
+  id?: string;
+  email: string;
+  passwordHash: string;
+  createdAt?: Date | string;
+  failedLogins?: number;
+  lockedUntil?: Date | string | null;
+  tenant?: Prisma.TenantCreateNestedOneWithoutUsersInput;
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput;
+};
+
+export type UserUncheckedCreateWithoutRolesInput = {
+  id?: string;
+  tenantId?: string;
+  email: string;
+  passwordHash: string;
+  createdAt?: Date | string;
+  failedLogins?: number;
+  lockedUntil?: Date | string | null;
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+};
+
+export type UserCreateOrConnectWithoutRolesInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutRolesInput,
+    Prisma.UserUncheckedCreateWithoutRolesInput
+  >;
+};
+
+export type UserUpsertWithoutRolesInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutRolesInput,
+    Prisma.UserUncheckedUpdateWithoutRolesInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutRolesInput,
+    Prisma.UserUncheckedCreateWithoutRolesInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutRolesInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRolesInput, Prisma.UserUncheckedUpdateWithoutRolesInput>;
+};
+
+export type UserUpdateWithoutRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateManyTenantInput = {
@@ -689,6 +797,7 @@ export type UserUpdateWithoutTenantInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput;
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutTenantInput = {
@@ -699,6 +808,7 @@ export type UserUncheckedUpdateWithoutTenantInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateManyWithoutTenantInput = {
@@ -716,12 +826,14 @@ export type UserUncheckedUpdateManyWithoutTenantInput = {
 
 export type UserCountOutputType = {
   refreshTokens: number;
+  roles: number;
 };
 
 export type UserCountOutputTypeSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = {
   refreshTokens?: boolean | UserCountOutputTypeCountRefreshTokensArgs;
+  roles?: boolean | UserCountOutputTypeCountRolesArgs;
 };
 
 /**
@@ -745,6 +857,15 @@ export type UserCountOutputTypeCountRefreshTokensArgs<
   where?: Prisma.RefreshTokenWhereInput;
 };
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRolesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.UserRoleWhereInput;
+};
+
 export type UserSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetSelect<
@@ -758,6 +879,7 @@ export type UserSelect<
     lockedUntil?: boolean;
     tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>;
     refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>;
+    roles?: boolean | Prisma.User$rolesArgs<ExtArgs>;
     _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs["result"]["user"]
@@ -816,6 +938,7 @@ export type UserInclude<
 > = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>;
   refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>;
+  roles?: boolean | Prisma.User$rolesArgs<ExtArgs>;
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type UserIncludeCreateManyAndReturn<
@@ -836,6 +959,7 @@ export type $UserPayload<
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>;
     refreshTokens: Prisma.$RefreshTokenPayload<ExtArgs>[];
+    roles: Prisma.$UserRolePayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -1381,6 +1505,17 @@ export interface Prisma__UserClient<
       >
     | Null
   >;
+  roles<T extends Prisma.User$rolesArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$rolesArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$UserRolePayload<ExtArgs>,
+        T,
+        "findMany",
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1871,6 +2006,32 @@ export type User$refreshTokensArgs<
   take?: number;
   skip?: number;
   distinct?: Prisma.RefreshTokenScalarFieldEnum | Prisma.RefreshTokenScalarFieldEnum[];
+};
+
+/**
+ * User.roles
+ */
+export type User$rolesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the UserRole
+   */
+  select?: Prisma.UserRoleSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the UserRole
+   */
+  omit?: Prisma.UserRoleOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserRoleInclude<ExtArgs> | null;
+  where?: Prisma.UserRoleWhereInput;
+  orderBy?: Prisma.UserRoleOrderByWithRelationInput | Prisma.UserRoleOrderByWithRelationInput[];
+  cursor?: Prisma.UserRoleWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.UserRoleScalarFieldEnum | Prisma.UserRoleScalarFieldEnum[];
 };
 
 /**

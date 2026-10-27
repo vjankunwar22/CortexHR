@@ -8,5 +8,10 @@
  * 🟢 You can import this file directly.
  */
 
-// This file is empty because there are no enums in the schema.
-export {};
+export const Scope = {
+  OWN: "OWN",
+  TEAM: "TEAM",
+  ALL: "ALL",
+} as const;
+
+export type Scope = (typeof Scope)[keyof typeof Scope];

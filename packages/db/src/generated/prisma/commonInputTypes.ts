@@ -154,6 +154,36 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>;
 };
 
+export type BoolFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean;
+};
+
+export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>;
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>;
+};
+
+export type EnumScopeFilter<$PrismaModel = never> = {
+  equals?: $Enums.Scope | Prisma.EnumScopeFieldRefInput<$PrismaModel>;
+  in?: $Enums.Scope[] | Prisma.ListEnumScopeFieldRefInput<$PrismaModel>;
+  notIn?: $Enums.Scope[] | Prisma.ListEnumScopeFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedEnumScopeFilter<$PrismaModel> | $Enums.Scope;
+};
+
+export type EnumScopeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Scope | Prisma.EnumScopeFieldRefInput<$PrismaModel>;
+  in?: $Enums.Scope[] | Prisma.ListEnumScopeFieldRefInput<$PrismaModel>;
+  notIn?: $Enums.Scope[] | Prisma.ListEnumScopeFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedEnumScopeWithAggregatesFilter<$PrismaModel> | $Enums.Scope;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumScopeFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumScopeFilter<$PrismaModel>;
+};
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>;
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>;
@@ -307,4 +337,34 @@ export type NestedIntNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.IntFieldRefInput<$PrismaModel>;
   gte?: number | Prisma.IntFieldRefInput<$PrismaModel>;
   not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null;
+};
+
+export type NestedBoolFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean;
+};
+
+export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>;
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>;
+};
+
+export type NestedEnumScopeFilter<$PrismaModel = never> = {
+  equals?: $Enums.Scope | Prisma.EnumScopeFieldRefInput<$PrismaModel>;
+  in?: $Enums.Scope[] | Prisma.ListEnumScopeFieldRefInput<$PrismaModel>;
+  notIn?: $Enums.Scope[] | Prisma.ListEnumScopeFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedEnumScopeFilter<$PrismaModel> | $Enums.Scope;
+};
+
+export type NestedEnumScopeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Scope | Prisma.EnumScopeFieldRefInput<$PrismaModel>;
+  in?: $Enums.Scope[] | Prisma.ListEnumScopeFieldRefInput<$PrismaModel>;
+  notIn?: $Enums.Scope[] | Prisma.ListEnumScopeFieldRefInput<$PrismaModel>;
+  not?: Prisma.NestedEnumScopeWithAggregatesFilter<$PrismaModel> | $Enums.Scope;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumScopeFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumScopeFilter<$PrismaModel>;
 };
