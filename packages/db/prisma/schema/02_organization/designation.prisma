@@ -1,0 +1,7 @@
+model Designation {
+  id       String @id @default(uuid(7)) @db.Uuid
+  tenantId String @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  name     String
+
+  @@unique([tenantId, name])
+}

@@ -1,0 +1,32 @@
+model Role {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  tenantId    String           @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  name        String
+  isSystem    Boolean          @default(false)
+  permissions RolePermission[]
+  users       UserRole[]
+
+  @@unique([tenantId, name])
+}
+
+model RolePermission {
+  id         String @id @default(uuid(7)) @db.Uuid
+  tenantId   String @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  roleId     String @db.Uuid
+  role       Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission String
+  scope      Scope
+
+  @@unique([roleId, permission])
+}
+
+model UserRole {
+  id       String @id @default(uuid(7)) @db.Uuid
+  tenantId String @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  userId   String @db.Uuid
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roleId   String @db.Uuid
+  role     Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+}

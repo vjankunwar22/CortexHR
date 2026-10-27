@@ -1,0 +1,11 @@
+/// Opaque refresh tokens, stored hashed. Rotated on every use; reuse of a revoked token revokes the user's family.
+model RefreshToken {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  tenantId  String    @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id])
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+}

@@ -1,0 +1,9 @@
+/// Tenant-owned tables carry `tenantId` (defaulted from the session GUC set by `forTenant`)
+/// and an RLS policy added in the migration. Copy the pattern for every new tenant table.
+model Tenant {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  users     User[]
+}
