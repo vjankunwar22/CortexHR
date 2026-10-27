@@ -2,7 +2,7 @@
 
 A multi-tenant HRMS built as a pnpm + Turborepo monorepo on the same stack and conventions as `sis-repo`.
 
-Status: plan only, nothing scaffolded yet. Choices marked **(default)** are my picks; change any of them before Phase 0.
+Status: **Phase 0 and Phase 1 done** (see the status notes under each phase). Phase 2 is next. Choices marked **(default)** are my picks.
 
 ---
 
@@ -110,7 +110,7 @@ Configurable multi-step workflow (manager, then HR, then role-based) with delega
 
 Assumes full-time effort with AI-assisted development. Each phase ends with something demoable and a green CI.
 
-### Phase 0: Foundation (Days 1-2)
+### Phase 0: Foundation (Days 1-2) ✅ done
 
 - Scaffold the monorepo (copy the sis-repo tooling: turbo, tsconfig, eslint, husky, commitlint, Makefile, Docker compose).
 - Packages: `db`, `core`, `trpc-types`, `web-ui` (tokens, Button, Input, Table, Modal, Toast), `queue`, `lib`.
@@ -118,16 +118,31 @@ Assumes full-time effort with AI-assisted development. Each phase ends with some
 - CI pipeline (GitHub Actions) and staging Docker stack skeleton.
 - **Exit:** `pnpm dev` runs api, web and worker. CI is green. A hello-world tRPC call works end to end.
 
-### Phase 1: Platform core (Days 3-7)
+### Phase 1: Platform core (Days 3-7) ✅ done (two items deferred)
 
-- Tenancy, Prisma tenant extension and RLS, cross-tenant leak test.
-- Auth: register tenant, login, refresh rotation, password reset, email verify, lockout.
-- RBAC: roles, permissions, scopes, `authorize()`, seeded default roles (Super Admin, HR Admin, Manager, Employee).
-- Audit log and outbox plus worker publisher.
-- Org structure: company, location, department, designation, grade, reporting lines.
-- **Employee master:** profile, job history (effective-dated), contacts, bank, emergency contacts, import by CSV, directory and org chart.
-- Web: login, app shell with permission-aware nav, employee list and detail, org settings.
-- **Exit:** HR admin can create a tenant, define org structure, import employees. Managers see only their team.
+- ✅ Tenancy, tenant-scoped client (`forTenant`) and Postgres RLS, cross-tenant leak test.
+- ◐ Auth: ✅ register tenant, login, refresh rotation with reuse detection, lockout. ⏭ Password reset and email verify moved to Phase 2 (they need email delivery from Notifications v1).
+- ✅ RBAC: roles, permissions, scopes (OWN / TEAM / ALL), permission guard on procedures (`meta.permission`, replaces a standalone `authorize()`), seeded default roles (Super Admin, HR Admin, Manager, Employee).
+- ✅ Audit log (append-only) and transactional outbox plus worker publisher.
+- ✅ Org structure: company, location, department tree, designation, grade. Reporting lines live on the employee (manager link), with loop detection.
+- ✅ **Employee master:** profile, effective-dated job history, emergency contacts, bank account (`employee:write` only), CSV import (all-or-nothing with a dry run), directory (search, filters, paging) and org chart.
+- ✅ Web: login, register, app shell with permission-aware nav, employee list and detail, import, org chart, org settings.
+- ✅ **Exit:** HR admin can create a tenant, define org structure, import employees. Managers see only their team. Proven by API integration tests and green CI; the web screens were built and compiled but not yet clicked through in a browser.
+
+**Decisions made during Phase 1 (deviations from the plan above)**
+
+- **Folder conventions follow sis-repo:** Prisma schema is a root `schema.prisma` (datasource and generator) plus numbered domain folders (`01_identity`, `02_organization`, `03_platform`, `04_employee`) with one file per model. API modules live in `trpc/routers/v1/{public,authenticated}/<module>/` with `schemas/`, `handlers/`, `procedure/`, and business logic in `services/<area>/*.service.ts`.
+- **Three database roles:** the owner (`MIGRATE_DATABASE_URL`) runs migrations, the API connects as `cortexhr_app` (`DATABASE_URL`, bound by RLS), and the worker connects as `cortexhr_worker` (`WORKER_DATABASE_URL`, reads only the outbox across tenants). Superusers bypass RLS, so the app must never connect as the owner.
+- **Foreign keys bypass RLS:** every id supplied by a client (department, manager, user...) is looked up through the tenant-scoped client before use.
+- **The generated Prisma client is not committed;** CI and fresh clones run `pnpm --filter @repo/db generate`.
+- **Handlers return plain data,** not a `{ success, message, data }` envelope.
+
+**Carried forward**
+
+- Password reset and email verification (Phase 2, with notifications).
+- Future-dated job changes only take effect once a daily worker job recomputes them (add in Phase 2 with the other scheduled jobs).
+- Login rate limiting (Phase 6). Move refresh tokens from `localStorage` to an httpOnly cookie (Phase 6).
+- Web app has no automated tests yet; Playwright journeys arrive with the E2E suite.
 
 ### Phase 2: Time and approvals (Days 8-13)
 
