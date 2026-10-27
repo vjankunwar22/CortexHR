@@ -1,0 +1,11 @@
+model EmergencyContact {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  tenantId     String   @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  employeeId   String   @db.Uuid
+  employee     Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  name         String
+  relationship String
+  phone        String
+
+  @@index([employeeId])
+}

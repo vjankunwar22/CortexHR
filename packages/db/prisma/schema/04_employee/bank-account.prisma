@@ -1,0 +1,11 @@
+/// One payout account per employee. Readable only with `employee:write`.
+model BankAccount {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  tenantId      String   @default(dbgenerated("(current_setting('app.tenant_id'))::uuid")) @db.Uuid
+  employeeId    String   @unique @db.Uuid
+  employee      Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  bankName      String
+  accountName   String
+  accountNumber String
+  branchCode    String?
+}
