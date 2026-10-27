@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createApp } from "./server";
 
 const db = { $queryRaw: async () => [{ "?column?": 1 }] } as never;
-const app = createApp({ db }, { corsOrigin: "http://localhost" });
+const app = createApp({ db, jwtSecret: "x".repeat(32) }, { corsOrigin: "http://localhost" });
 
 describe("api", () => {
   it("answers liveness", async () => {

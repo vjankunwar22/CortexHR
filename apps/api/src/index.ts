@@ -4,7 +4,7 @@ import { logger } from "./logger";
 import { createApp } from "./server";
 
 const db = getDb(env.DATABASE_URL, env.NODE_ENV);
-const app = createApp({ db }, { corsOrigin: env.APP_URL });
+const app = createApp({ db, jwtSecret: env.JWT_SECRET }, { corsOrigin: env.APP_URL });
 
 const server = app.listen(env.PORT, () => logger.info(`api listening on :${env.PORT}`));
 

@@ -27,3 +27,8 @@ export type Tenant = Prisma.TenantModel;
  *
  */
 export type User = Prisma.UserModel;
+/**
+ * Model RefreshToken
+ * Opaque refresh tokens, stored hashed. Rotated on every use; reuse of a revoked token revokes the user's family.
+ */
+export type RefreshToken = Prisma.RefreshTokenModel;

@@ -1,7 +1,9 @@
 import { z } from "zod";
-import { publicProcedure, router } from "./procedures";
+import { authRouter } from "../auth/router";
+import { createCallerFactory, publicProcedure, router } from "./procedures";
 
 export const appRouter = router({
+  auth: authRouter,
   system: router({
     ping: publicProcedure
       .input(z.object({ name: z.string().default("world") }).optional())
@@ -13,4 +15,5 @@ export const appRouter = router({
   }),
 });
 
+export const createCaller = createCallerFactory(appRouter);
 export type AppRouter = typeof appRouter;

@@ -7,7 +7,8 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     env:
-      DATABASE_URL: postgresql://cortexhr:cortexhr@localhost:5432/cortexhr
+      DATABASE_URL: postgresql://cortexhr_app:cortexhr_app@localhost:5432/cortexhr
+      MIGRATE_DATABASE_URL: postgresql://cortexhr:cortexhr@localhost:5432/cortexhr
       REDIS_URL: redis://localhost:6379
       JWT_SECRET: ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci
     services:
@@ -24,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @repo/db generate
+      - run: pnpm --filter @repo/db migrate:deploy
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test

@@ -19,8 +19,18 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null;
+  _avg: UserAvgAggregateOutputType | null;
+  _sum: UserSumAggregateOutputType | null;
   _min: UserMinAggregateOutputType | null;
   _max: UserMaxAggregateOutputType | null;
+};
+
+export type UserAvgAggregateOutputType = {
+  failedLogins: number | null;
+};
+
+export type UserSumAggregateOutputType = {
+  failedLogins: number | null;
 };
 
 export type UserMinAggregateOutputType = {
@@ -29,6 +39,8 @@ export type UserMinAggregateOutputType = {
   email: string | null;
   passwordHash: string | null;
   createdAt: Date | null;
+  failedLogins: number | null;
+  lockedUntil: Date | null;
 };
 
 export type UserMaxAggregateOutputType = {
@@ -37,6 +49,8 @@ export type UserMaxAggregateOutputType = {
   email: string | null;
   passwordHash: string | null;
   createdAt: Date | null;
+  failedLogins: number | null;
+  lockedUntil: Date | null;
 };
 
 export type UserCountAggregateOutputType = {
@@ -45,7 +59,17 @@ export type UserCountAggregateOutputType = {
   email: number;
   passwordHash: number;
   createdAt: number;
+  failedLogins: number;
+  lockedUntil: number;
   _all: number;
+};
+
+export type UserAvgAggregateInputType = {
+  failedLogins?: true;
+};
+
+export type UserSumAggregateInputType = {
+  failedLogins?: true;
 };
 
 export type UserMinAggregateInputType = {
@@ -54,6 +78,8 @@ export type UserMinAggregateInputType = {
   email?: true;
   passwordHash?: true;
   createdAt?: true;
+  failedLogins?: true;
+  lockedUntil?: true;
 };
 
 export type UserMaxAggregateInputType = {
@@ -62,6 +88,8 @@ export type UserMaxAggregateInputType = {
   email?: true;
   passwordHash?: true;
   createdAt?: true;
+  failedLogins?: true;
+  lockedUntil?: true;
 };
 
 export type UserCountAggregateInputType = {
@@ -70,6 +98,8 @@ export type UserCountAggregateInputType = {
   email?: true;
   passwordHash?: true;
   createdAt?: true;
+  failedLogins?: true;
+  lockedUntil?: true;
   _all?: true;
 };
 
@@ -113,6 +143,18 @@ export type UserAggregateArgs<
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    *
+   * Select which fields to average
+   **/
+  _avg?: UserAvgAggregateInputType;
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
+   * Select which fields to sum
+   **/
+  _sum?: UserSumAggregateInputType;
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
    * Select which fields to find the minimum value
    **/
   _min?: UserMinAggregateInputType;
@@ -142,6 +184,8 @@ export type UserGroupByArgs<
   take?: number;
   skip?: number;
   _count?: UserCountAggregateInputType | true;
+  _avg?: UserAvgAggregateInputType;
+  _sum?: UserSumAggregateInputType;
   _min?: UserMinAggregateInputType;
   _max?: UserMaxAggregateInputType;
 };
@@ -152,7 +196,11 @@ export type UserGroupByOutputType = {
   email: string;
   passwordHash: string;
   createdAt: Date;
+  failedLogins: number;
+  lockedUntil: Date | null;
   _count: UserCountAggregateOutputType | null;
+  _avg: UserAvgAggregateOutputType | null;
+  _sum: UserSumAggregateOutputType | null;
   _min: UserMinAggregateOutputType | null;
   _max: UserMaxAggregateOutputType | null;
 };
@@ -178,7 +226,10 @@ export type UserWhereInput = {
   email?: Prisma.StringFilter<"User"> | string;
   passwordHash?: Prisma.StringFilter<"User"> | string;
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+  failedLogins?: Prisma.IntFilter<"User"> | number;
+  lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null;
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>;
+  refreshTokens?: Prisma.RefreshTokenListRelationFilter;
 };
 
 export type UserOrderByWithRelationInput = {
@@ -187,7 +238,10 @@ export type UserOrderByWithRelationInput = {
   email?: Prisma.SortOrder;
   passwordHash?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
+  failedLogins?: Prisma.SortOrder;
+  lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder;
   tenant?: Prisma.TenantOrderByWithRelationInput;
+  refreshTokens?: Prisma.RefreshTokenOrderByRelationAggregateInput;
 };
 
 export type UserWhereUniqueInput = Prisma.AtLeast<
@@ -201,7 +255,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     email?: Prisma.StringFilter<"User"> | string;
     passwordHash?: Prisma.StringFilter<"User"> | string;
     createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+    failedLogins?: Prisma.IntFilter<"User"> | number;
+    lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null;
     tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>;
+    refreshTokens?: Prisma.RefreshTokenListRelationFilter;
   },
   "id" | "tenantId_email"
 >;
@@ -212,9 +269,13 @@ export type UserOrderByWithAggregationInput = {
   email?: Prisma.SortOrder;
   passwordHash?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
+  failedLogins?: Prisma.SortOrder;
+  lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder;
   _count?: Prisma.UserCountOrderByAggregateInput;
+  _avg?: Prisma.UserAvgOrderByAggregateInput;
   _max?: Prisma.UserMaxOrderByAggregateInput;
   _min?: Prisma.UserMinOrderByAggregateInput;
+  _sum?: Prisma.UserSumOrderByAggregateInput;
 };
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -226,6 +287,8 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"User"> | string;
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string;
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string;
+  failedLogins?: Prisma.IntWithAggregatesFilter<"User"> | number;
+  lockedUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null;
 };
 
 export type UserCreateInput = {
@@ -233,7 +296,10 @@ export type UserCreateInput = {
   email: string;
   passwordHash: string;
   createdAt?: Date | string;
+  failedLogins?: number;
+  lockedUntil?: Date | string | null;
   tenant?: Prisma.TenantCreateNestedOneWithoutUsersInput;
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateInput = {
@@ -242,6 +308,9 @@ export type UserUncheckedCreateInput = {
   email: string;
   passwordHash: string;
   createdAt?: Date | string;
+  failedLogins?: number;
+  lockedUntil?: Date | string | null;
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserUpdateInput = {
@@ -249,7 +318,10 @@ export type UserUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateInput = {
@@ -258,6 +330,9 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateManyInput = {
@@ -266,6 +341,8 @@ export type UserCreateManyInput = {
   email: string;
   passwordHash: string;
   createdAt?: Date | string;
+  failedLogins?: number;
+  lockedUntil?: Date | string | null;
 };
 
 export type UserUpdateManyMutationInput = {
@@ -273,6 +350,8 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 };
 
 export type UserUncheckedUpdateManyInput = {
@@ -281,6 +360,8 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 };
 
 export type UserListRelationFilter = {
@@ -304,6 +385,12 @@ export type UserCountOrderByAggregateInput = {
   email?: Prisma.SortOrder;
   passwordHash?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
+  failedLogins?: Prisma.SortOrder;
+  lockedUntil?: Prisma.SortOrder;
+};
+
+export type UserAvgOrderByAggregateInput = {
+  failedLogins?: Prisma.SortOrder;
 };
 
 export type UserMaxOrderByAggregateInput = {
@@ -312,6 +399,8 @@ export type UserMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder;
   passwordHash?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
+  failedLogins?: Prisma.SortOrder;
+  lockedUntil?: Prisma.SortOrder;
 };
 
 export type UserMinOrderByAggregateInput = {
@@ -320,6 +409,17 @@ export type UserMinOrderByAggregateInput = {
   email?: Prisma.SortOrder;
   passwordHash?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
+  failedLogins?: Prisma.SortOrder;
+  lockedUntil?: Prisma.SortOrder;
+};
+
+export type UserSumOrderByAggregateInput = {
+  failedLogins?: Prisma.SortOrder;
+};
+
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput;
+  isNot?: Prisma.UserWhereInput;
 };
 
 export type UserCreateNestedManyWithoutTenantInput = {
@@ -392,11 +492,52 @@ export type UserUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[];
 };
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number;
+  increment?: number;
+  decrement?: number;
+  multiply?: number;
+  divide?: number;
+};
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null;
+};
+
+export type UserCreateNestedOneWithoutRefreshTokensInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutRefreshTokensInput,
+    Prisma.UserUncheckedCreateWithoutRefreshTokensInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRefreshTokensInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneRequiredWithoutRefreshTokensNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutRefreshTokensInput,
+    Prisma.UserUncheckedCreateWithoutRefreshTokensInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRefreshTokensInput;
+  upsert?: Prisma.UserUpsertWithoutRefreshTokensInput;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutRefreshTokensInput,
+      Prisma.UserUpdateWithoutRefreshTokensInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutRefreshTokensInput
+  >;
+};
+
 export type UserCreateWithoutTenantInput = {
   id?: string;
   email: string;
   passwordHash: string;
   createdAt?: Date | string;
+  failedLogins?: number;
+  lockedUntil?: Date | string | null;
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutTenantInput = {
@@ -404,6 +545,9 @@ export type UserUncheckedCreateWithoutTenantInput = {
   email: string;
   passwordHash: string;
   createdAt?: Date | string;
+  failedLogins?: number;
+  lockedUntil?: Date | string | null;
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutTenantInput = {
@@ -456,6 +600,76 @@ export type UserScalarWhereInput = {
   email?: Prisma.StringFilter<"User"> | string;
   passwordHash?: Prisma.StringFilter<"User"> | string;
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+  failedLogins?: Prisma.IntFilter<"User"> | number;
+  lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null;
+};
+
+export type UserCreateWithoutRefreshTokensInput = {
+  id?: string;
+  email: string;
+  passwordHash: string;
+  createdAt?: Date | string;
+  failedLogins?: number;
+  lockedUntil?: Date | string | null;
+  tenant?: Prisma.TenantCreateNestedOneWithoutUsersInput;
+};
+
+export type UserUncheckedCreateWithoutRefreshTokensInput = {
+  id?: string;
+  tenantId?: string;
+  email: string;
+  passwordHash: string;
+  createdAt?: Date | string;
+  failedLogins?: number;
+  lockedUntil?: Date | string | null;
+};
+
+export type UserCreateOrConnectWithoutRefreshTokensInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutRefreshTokensInput,
+    Prisma.UserUncheckedCreateWithoutRefreshTokensInput
+  >;
+};
+
+export type UserUpsertWithoutRefreshTokensInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutRefreshTokensInput,
+    Prisma.UserUncheckedUpdateWithoutRefreshTokensInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutRefreshTokensInput,
+    Prisma.UserUncheckedCreateWithoutRefreshTokensInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutRefreshTokensInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutRefreshTokensInput,
+    Prisma.UserUncheckedUpdateWithoutRefreshTokensInput
+  >;
+};
+
+export type UserUpdateWithoutRefreshTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutRefreshTokensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 };
 
 export type UserCreateManyTenantInput = {
@@ -463,6 +677,8 @@ export type UserCreateManyTenantInput = {
   email: string;
   passwordHash: string;
   createdAt?: Date | string;
+  failedLogins?: number;
+  lockedUntil?: Date | string | null;
 };
 
 export type UserUpdateWithoutTenantInput = {
@@ -470,6 +686,9 @@ export type UserUpdateWithoutTenantInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutTenantInput = {
@@ -477,6 +696,9 @@ export type UserUncheckedUpdateWithoutTenantInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateManyWithoutTenantInput = {
@@ -484,6 +706,43 @@ export type UserUncheckedUpdateManyWithoutTenantInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  failedLogins?: Prisma.IntFieldUpdateOperationsInput | number;
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+};
+
+/**
+ * Count Type UserCountOutputType
+ */
+
+export type UserCountOutputType = {
+  refreshTokens: number;
+};
+
+export type UserCountOutputTypeSelect<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  refreshTokens?: boolean | UserCountOutputTypeCountRefreshTokensArgs;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeDefaultArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the UserCountOutputType
+   */
+  select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRefreshTokensArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.RefreshTokenWhereInput;
 };
 
 export type UserSelect<
@@ -495,7 +754,11 @@ export type UserSelect<
     email?: boolean;
     passwordHash?: boolean;
     createdAt?: boolean;
+    failedLogins?: boolean;
+    lockedUntil?: boolean;
     tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>;
+    refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>;
+    _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs["result"]["user"]
 >;
@@ -509,6 +772,8 @@ export type UserSelectCreateManyAndReturn<
     email?: boolean;
     passwordHash?: boolean;
     createdAt?: boolean;
+    failedLogins?: boolean;
+    lockedUntil?: boolean;
     tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>;
   },
   ExtArgs["result"]["user"]
@@ -523,6 +788,8 @@ export type UserSelectUpdateManyAndReturn<
     email?: boolean;
     passwordHash?: boolean;
     createdAt?: boolean;
+    failedLogins?: boolean;
+    lockedUntil?: boolean;
     tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>;
   },
   ExtArgs["result"]["user"]
@@ -534,18 +801,22 @@ export type UserSelectScalar = {
   email?: boolean;
   passwordHash?: boolean;
   createdAt?: boolean;
+  failedLogins?: boolean;
+  lockedUntil?: boolean;
 };
 
 export type UserOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
-  "id" | "tenantId" | "email" | "passwordHash" | "createdAt",
+  "id" | "tenantId" | "email" | "passwordHash" | "createdAt" | "failedLogins" | "lockedUntil",
   ExtArgs["result"]["user"]
 >;
 export type UserInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>;
+  refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>;
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type UserIncludeCreateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
@@ -564,6 +835,7 @@ export type $UserPayload<
   name: "User";
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>;
+    refreshTokens: Prisma.$RefreshTokenPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -572,6 +844,8 @@ export type $UserPayload<
       email: string;
       passwordHash: string;
       createdAt: Date;
+      failedLogins: number;
+      lockedUntil: Date | null;
     },
     ExtArgs["result"]["user"]
   >;
@@ -1096,6 +1370,17 @@ export interface Prisma__UserClient<
     ExtArgs,
     GlobalOmitOptions
   >;
+  refreshTokens<T extends Prisma.User$refreshTokensArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$refreshTokensArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$RefreshTokenPayload<ExtArgs>,
+        T,
+        "findMany",
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1132,6 +1417,8 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", "String">;
   readonly passwordHash: Prisma.FieldRef<"User", "String">;
   readonly createdAt: Prisma.FieldRef<"User", "DateTime">;
+  readonly failedLogins: Prisma.FieldRef<"User", "Int">;
+  readonly lockedUntil: Prisma.FieldRef<"User", "DateTime">;
 }
 
 // Custom InputTypes
@@ -1557,6 +1844,33 @@ export type UserDeleteManyArgs<
    * Limit how many Users to delete.
    */
   limit?: number;
+};
+
+/**
+ * User.refreshTokens
+ */
+export type User$refreshTokensArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the RefreshToken
+   */
+  select?: Prisma.RefreshTokenSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the RefreshToken
+   */
+  omit?: Prisma.RefreshTokenOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RefreshTokenInclude<ExtArgs> | null;
+  where?: Prisma.RefreshTokenWhereInput;
+  orderBy?:
+    Prisma.RefreshTokenOrderByWithRelationInput | Prisma.RefreshTokenOrderByWithRelationInput[];
+  cursor?: Prisma.RefreshTokenWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.RefreshTokenScalarFieldEnum | Prisma.RefreshTokenScalarFieldEnum[];
 };
 
 /**

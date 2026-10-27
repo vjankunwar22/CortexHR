@@ -1,15 +1,20 @@
 import type { CreateExpressContextOptions } from "@trpc/server/adapters/express";
 import { randomUUID } from "node:crypto";
-import type { getDb } from "@repo/db";
+import type { PrismaClient } from "@repo/db";
+import { verifyAccessToken } from "../auth/crypto";
 
-export type Deps = { db: ReturnType<typeof getDb> };
+export type Deps = { db: PrismaClient; jwtSecret: string };
 
-/** Phase 1 adds tenant + user (from the access token) here. */
 export function createContextFactory(deps: Deps) {
-  return ({ req }: CreateExpressContextOptions) => ({
-    ...deps,
-    requestId: (req.headers["x-request-id"] as string | undefined) ?? randomUUID(),
-  });
+  return async ({ req }: Pick<CreateExpressContextOptions, "req">) => {
+    const bearer = req.headers.authorization?.match(/^Bearer (.+)$/)?.[1];
+    return {
+      ...deps,
+      requestId: (req.headers["x-request-id"] as string | undefined) ?? randomUUID(),
+      /** Verified access-token claims, or null for anonymous requests. */
+      auth: bearer ? await verifyAccessToken(deps.jwtSecret, bearer) : null,
+    };
+  };
 }
 
-export type Context = ReturnType<ReturnType<typeof createContextFactory>>;
+export type Context = Awaited<ReturnType<ReturnType<typeof createContextFactory>>>;
