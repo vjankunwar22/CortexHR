@@ -2,6 +2,7 @@ import { DEFAULT_ROLES } from "@repo/core";
 import { forTenant } from "@repo/db";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { audit } from "../audit";
 import { protectedProcedure, publicProcedure, router } from "../trpc/procedures";
 import type { Context } from "../trpc/context";
 import {
@@ -55,6 +56,11 @@ export const authRouter = router({
             if (name === "Super Admin")
               await tx.userRole.create({ data: { userId: user.id, roleId: role.id } });
           }
+          await audit(
+            tx,
+            { auth: { userId: user.id, tenantId: tenant.id } },
+            { action: "tenant.registered", entity: "Tenant", entityId: tenant.id },
+          );
           return { tenantId: tenant.id, userId: user.id };
         })
         .catch((e: { code?: string }) => {

@@ -30,3 +30,13 @@ export function forTenant(db: PrismaClient, tenantId: string) {
     },
   });
 }
+
+export type Tx = Parameters<Parameters<PrismaClient["$transaction"]>[0]>[0];
+
+/** One interactive transaction scoped to a tenant: use when several writes must commit together. */
+export function withTenant<T>(db: PrismaClient, tenantId: string, fn: (tx: Tx) => Promise<T>) {
+  return db.$transaction(async tx => {
+    await tx.$executeRaw`SELECT set_config('app.tenant_id', ${tenantId}, true)`;
+    return fn(tx);
+  });
+}

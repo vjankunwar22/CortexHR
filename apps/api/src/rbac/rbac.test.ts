@@ -44,6 +44,13 @@ describe("rbac", () => {
     const employeeRole = roles.find(r => r.name === "Employee");
     await adminApi.rbac.assignRole({ userId: emp.id, roleId: employeeRole?.id ?? "" });
 
+    // the assignment was audited; Employee can't read the log, and the app role can't rewrite it
+    expect((await adminApi.audit.list()).map(a => a.action)).toEqual([
+      "role.assigned",
+      "tenant.registered",
+    ]);
+    await expect(db.auditLog.updateMany({ data: { action: "x" } })).rejects.toThrow();
+
     const empSession = await (
       await call()
     ).auth.login({ slug, email: "e@x.io", password: "correct-horse-battery" });
@@ -52,6 +59,7 @@ describe("rbac", () => {
       permission: "employee:read",
       scope: "OWN",
     });
+    await expect(empApi.audit.list()).rejects.toThrow("Missing permission audit:read");
     await expect(empApi.rbac.roles()).rejects.toThrow("Missing permission role:manage");
   });
 });

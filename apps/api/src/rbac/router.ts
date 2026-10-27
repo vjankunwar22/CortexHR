@@ -1,7 +1,8 @@
 import { PERMISSIONS, resolveScope } from "@repo/core";
-import { forTenant } from "@repo/db";
+import { forTenant, withTenant } from "@repo/db";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { audit } from "../audit";
 import { protectedProcedure, router } from "../trpc/procedures";
 
 export const rbacRouter = router({
@@ -35,10 +36,14 @@ export const rbacRouter = router({
         db.role.findUnique({ where: { id: input.roleId } }),
       ]);
       if (!user || !role) throw new TRPCError({ code: "NOT_FOUND" });
-      await db.userRole.upsert({
-        where: { userId_roleId: input },
-        create: input,
-        update: {},
+      await withTenant(ctx.db, ctx.auth.tenantId, async tx => {
+        await tx.userRole.upsert({ where: { userId_roleId: input }, create: input, update: {} });
+        await audit(tx, ctx, {
+          action: "role.assigned",
+          entity: "User",
+          entityId: user.id,
+          meta: { role: role.name },
+        });
       });
     }),
 });

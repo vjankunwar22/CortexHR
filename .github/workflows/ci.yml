@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: postgresql://cortexhr_app:cortexhr_app@localhost:5432/cortexhr
+      WORKER_DATABASE_URL: postgresql://cortexhr_worker:cortexhr_worker@localhost:5432/cortexhr
       MIGRATE_DATABASE_URL: postgresql://cortexhr:cortexhr@localhost:5432/cortexhr
       REDIS_URL: redis://localhost:6379
       JWT_SECRET: ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci

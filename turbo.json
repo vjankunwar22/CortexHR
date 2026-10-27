@@ -6,6 +6,7 @@
     "PORT",
     "DATABASE_URL",
     "MIGRATE_DATABASE_URL",
+    "WORKER_DATABASE_URL",
     "REDIS_URL",
     "JWT_SECRET",
     "APP_URL",

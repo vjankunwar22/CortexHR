@@ -75,3 +75,13 @@ export type RolePermission = Prisma.RolePermissionModel;
  *
  */
 export type UserRole = Prisma.UserRoleModel;
+/**
+ * Model AuditLog
+ * Append-only (UPDATE/DELETE revoked in the migration).
+ */
+export type AuditLog = Prisma.AuditLogModel;
+/**
+ * Model Outbox
+ * Written in the same transaction as the business change; the worker publishes it to the queue.
+ */
+export type Outbox = Prisma.OutboxModel;

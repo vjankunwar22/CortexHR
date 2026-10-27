@@ -380,6 +380,8 @@ export const ModelName = {
   Role: "Role",
   RolePermission: "RolePermission",
   UserRole: "UserRole",
+  AuditLog: "AuditLog",
+  Outbox: "Outbox",
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -399,7 +401,15 @@ export type TypeMap<
     omit: GlobalOmitOptions;
   };
   meta: {
-    modelProps: "tenant" | "user" | "refreshToken" | "role" | "rolePermission" | "userRole";
+    modelProps:
+      | "tenant"
+      | "user"
+      | "refreshToken"
+      | "role"
+      | "rolePermission"
+      | "userRole"
+      | "auditLog"
+      | "outbox";
     txIsolationLevel: TransactionIsolationLevel;
   };
   model: {
@@ -849,6 +859,154 @@ export type TypeMap<
         };
       };
     };
+    AuditLog: {
+      payload: Prisma.$AuditLogPayload<ExtArgs>;
+      fields: Prisma.AuditLogFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.AuditLogFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.AuditLogFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>;
+        };
+        findFirst: {
+          args: Prisma.AuditLogFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.AuditLogFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>;
+        };
+        findMany: {
+          args: Prisma.AuditLogFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>[];
+        };
+        create: {
+          args: Prisma.AuditLogCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>;
+        };
+        createMany: {
+          args: Prisma.AuditLogCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.AuditLogCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>[];
+        };
+        delete: {
+          args: Prisma.AuditLogDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>;
+        };
+        update: {
+          args: Prisma.AuditLogUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>;
+        };
+        deleteMany: {
+          args: Prisma.AuditLogDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.AuditLogUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.AuditLogUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>[];
+        };
+        upsert: {
+          args: Prisma.AuditLogUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>;
+        };
+        aggregate: {
+          args: Prisma.AuditLogAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuditLog>;
+        };
+        groupBy: {
+          args: Prisma.AuditLogGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AuditLogGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.AuditLogCountArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AuditLogCountAggregateOutputType> | number;
+        };
+      };
+    };
+    Outbox: {
+      payload: Prisma.$OutboxPayload<ExtArgs>;
+      fields: Prisma.OutboxFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.OutboxFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.OutboxFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload>;
+        };
+        findFirst: {
+          args: Prisma.OutboxFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.OutboxFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload>;
+        };
+        findMany: {
+          args: Prisma.OutboxFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload>[];
+        };
+        create: {
+          args: Prisma.OutboxCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload>;
+        };
+        createMany: {
+          args: Prisma.OutboxCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.OutboxCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload>[];
+        };
+        delete: {
+          args: Prisma.OutboxDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload>;
+        };
+        update: {
+          args: Prisma.OutboxUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload>;
+        };
+        deleteMany: {
+          args: Prisma.OutboxDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.OutboxUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.OutboxUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload>[];
+        };
+        upsert: {
+          args: Prisma.OutboxUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxPayload>;
+        };
+        aggregate: {
+          args: Prisma.OutboxAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOutbox>;
+        };
+        groupBy: {
+          args: Prisma.OutboxGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.OutboxGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.OutboxCountArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.OutboxCountAggregateOutputType> | number;
+        };
+      };
+    };
   };
 } & {
   other: {
@@ -953,12 +1111,52 @@ export const UserRoleScalarFieldEnum = {
 export type UserRoleScalarFieldEnum =
   (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum];
 
+export const AuditLogScalarFieldEnum = {
+  id: "id",
+  tenantId: "tenantId",
+  actorId: "actorId",
+  action: "action",
+  entity: "entity",
+  entityId: "entityId",
+  meta: "meta",
+  createdAt: "createdAt",
+} as const;
+
+export type AuditLogScalarFieldEnum =
+  (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum];
+
+export const OutboxScalarFieldEnum = {
+  id: "id",
+  tenantId: "tenantId",
+  type: "type",
+  payload: "payload",
+  createdAt: "createdAt",
+  publishedAt: "publishedAt",
+} as const;
+
+export type OutboxScalarFieldEnum =
+  (typeof OutboxScalarFieldEnum)[keyof typeof OutboxScalarFieldEnum];
+
 export const SortOrder = {
   asc: "asc",
   desc: "desc",
 } as const;
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder];
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+} as const;
+
+export type NullableJsonNullValueInput =
+  (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput];
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull,
+} as const;
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput];
 
 export const QueryMode = {
   default: "default",
@@ -973,6 +1171,14 @@ export const NullsOrder = {
 } as const;
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder];
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull,
+} as const;
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter];
 
 /**
  * Field references
@@ -1022,6 +1228,16 @@ export type EnumScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
  * Reference to a field of type 'Scope[]'
  */
 export type ListEnumScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, "Scope[]">;
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, "Json">;
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, "QueryMode">;
 
 /**
  * Reference to a field of type 'Float'
@@ -1142,6 +1358,8 @@ export type GlobalOmitConfig = {
   role?: Prisma.RoleOmit;
   rolePermission?: Prisma.RolePermissionOmit;
   userRole?: Prisma.UserRoleOmit;
+  auditLog?: Prisma.AuditLogOmit;
+  outbox?: Prisma.OutboxOmit;
 };
 
 /* Types for Logging */

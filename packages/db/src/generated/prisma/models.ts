@@ -13,4 +13,6 @@ export type * from "./models/RefreshToken";
 export type * from "./models/Role";
 export type * from "./models/RolePermission";
 export type * from "./models/UserRole";
+export type * from "./models/AuditLog";
+export type * from "./models/Outbox";
 export type * from "./commonInputTypes";
