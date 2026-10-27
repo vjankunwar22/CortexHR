@@ -1,0 +1,24 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["**/.env"],
+  "globalPassThroughEnv": [
+    "NODE_ENV",
+    "PORT",
+    "DATABASE_URL",
+    "REDIS_URL",
+    "JWT_SECRET",
+    "APP_URL",
+    "API_URL",
+    "LOG_LEVEL",
+    "VITE_API_URL"
+  ],
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
+    "generate": { "dependsOn": ["^generate"], "outputs": ["src/generated/**"], "cache": true },
+    "typecheck": { "dependsOn": ["^generate", "generate"] },
+    "lint": {},
+    "test": { "dependsOn": ["^generate", "generate"] },
+    "dev": { "dependsOn": ["^generate", "generate"], "persistent": true, "cache": false },
+    "clean": { "cache": false }
+  }
+}

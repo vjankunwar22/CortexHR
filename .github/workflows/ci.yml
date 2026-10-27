@@ -1,0 +1,30 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://cortexhr:cortexhr@localhost:5432/cortexhr
+      REDIS_URL: redis://localhost:6379
+      JWT_SECRET: ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: cortexhr, POSTGRES_PASSWORD: cortexhr, POSTGRES_DB: cortexhr }
+        ports: ["5432:5432"]
+      redis:
+        image: valkey/valkey:7.2-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build

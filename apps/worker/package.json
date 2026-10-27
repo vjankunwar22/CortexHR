@@ -1,0 +1,29 @@
+{
+  "name": "@app/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsdown",
+    "start": "node dist/index.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@repo/db": "workspace:*",
+    "@repo/lib": "workspace:*",
+    "@repo/queue": "workspace:*",
+    "bullmq": "^5.69.2",
+    "dotenv": "^17.3.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@tool/eslint-config": "workspace:*",
+    "@tool/typescript-config": "workspace:*",
+    "@types/node": "^25.2.3",
+    "tsdown": "^0.21.7",
+    "tsx": "^4.21.0"
+  }
+}

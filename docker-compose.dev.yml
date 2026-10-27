@@ -1,0 +1,22 @@
+# Infra only. Run the apps on the host with `pnpm dev`.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: cortexhr
+      POSTGRES_PASSWORD: cortexhr
+      POSTGRES_DB: cortexhr
+    ports: ["5433:5432"]
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cortexhr"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: valkey/valkey:7.2-alpine
+    command: valkey-server --appendonly yes --maxmemory-policy noeviction
+    ports: ["6380:6379"]
+    volumes: [redis-data:/data]
+volumes:
+  pg-data:
+  redis-data:

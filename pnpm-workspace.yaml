@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "tools/*"
+onlyBuiltDependencies:
+  - "@prisma/engines"
+  - "@swc/core"
+  - bcrypt
+  - esbuild
+  - prisma

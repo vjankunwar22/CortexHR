@@ -1,0 +1,26 @@
+# Skeleton: fill registry, domains and secrets in Phase 6. Traefik terminates TLS.
+services:
+  traefik:
+    image: traefik:v3
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+    ports: ["80:80"]
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock:ro"]
+  api:
+    image: ${REGISTRY}/cortexhr-api:${TAG:-latest}
+    env_file: .env.staging
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.api.rule=Host(`api.${DOMAIN}`)
+      - traefik.http.services.api.loadbalancer.server.port=4000
+  worker:
+    image: ${REGISTRY}/cortexhr-worker:${TAG:-latest}
+    env_file: .env.staging
+  web:
+    image: ${REGISTRY}/cortexhr-web:${TAG:-latest}
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.web.rule=Host(`app.${DOMAIN}`)
+      - traefik.http.services.web.loadbalancer.server.port=80
