@@ -1,17 +1,10 @@
 import { resolveScope } from "@repo/core";
 import { forTenant } from "@repo/db";
-import { initTRPC, TRPCError } from "@trpc/server";
-import superjson from "superjson";
-import type { Context } from "./context";
+import { TRPCError } from "@trpc/server";
+import { t } from "./lib";
 
-/** `permission`: when set, protectedProcedure requires it and exposes the widest granted `ctx.scope`. */
-export type Meta = { permission?: string };
-
-const t = initTRPC.context<Context>().meta<Meta>().create({ transformer: superjson });
-
-export const router = t.router;
-export const createCallerFactory = t.createCallerFactory;
 export const publicProcedure = t.procedure;
+
 export const protectedProcedure = t.procedure.use(async ({ ctx, meta, next }) => {
   if (!ctx.auth) throw new TRPCError({ code: "UNAUTHORIZED" });
   if (!meta?.permission) return next({ ctx: { ...ctx, auth: ctx.auth, scope: null } });

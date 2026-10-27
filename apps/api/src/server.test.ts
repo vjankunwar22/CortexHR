@@ -14,7 +14,7 @@ describe("api", () => {
     expect((await request(app).get("/readyz")).body.status).toBe("ready");
   });
   it("serves the system.ping tRPC query", async () => {
-    const res = await request(app).get("/trpc/system.ping");
+    const res = await request(app).get("/trpc/v1.public.system.ping");
     expect(res.status).toBe(200);
     expect(JSON.stringify(res.body)).toContain("hello world");
   });

@@ -3,7 +3,7 @@ import express, { type Express } from "express";
 import helmet from "helmet";
 import * as trpcExpress from "@trpc/server/adapters/express";
 import { createContextFactory, type Deps } from "./trpc/context";
-import { appRouter } from "./trpc/router";
+import { appRouter } from "./trpc/routers";
 
 export function createApp(deps: Deps, opts: { corsOrigin: string }): Express {
   const app = express();

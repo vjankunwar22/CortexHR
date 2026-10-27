@@ -4,7 +4,7 @@ import { useTRPC } from "../trpc";
 
 export function HomePage() {
   const trpc = useTRPC();
-  const ping = useQuery(trpc.system.ping.queryOptions());
+  const ping = useQuery(trpc.v1.public.system.ping.queryOptions());
 
   return (
     <section className="flex flex-col items-start gap-3">

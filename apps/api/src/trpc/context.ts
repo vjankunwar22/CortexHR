@@ -1,7 +1,7 @@
 import type { CreateExpressContextOptions } from "@trpc/server/adapters/express";
 import { randomUUID } from "node:crypto";
 import type { PrismaClient } from "@repo/db";
-import { verifyAccessToken } from "../auth/crypto";
+import { verifyAccessToken } from "../lib/jwt";
 
 export type Deps = { db: PrismaClient; jwtSecret: string };
 
