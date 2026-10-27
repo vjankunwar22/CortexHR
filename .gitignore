@@ -9,4 +9,4 @@ dist
 coverage
 .tsbuildinfo
 .tanstack
-src/generated
+**/src/generated
